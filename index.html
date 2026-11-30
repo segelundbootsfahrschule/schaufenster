@@ -301,7 +301,7 @@ ul.pts li::before{content:"";position:absolute;left:0;top:22px;width:44px;height
 const stage=document.getElementById('stage');
 const fit=()=>{const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${s})`};
 addEventListener('resize',fit);fit();
-if(new URLSearchParams(location.search).has('kiosk'))document.getElementById('hint').remove();
+if(new URLSearchParams(location.search).has('kiosk')){document.getElementById('hint').remove();document.documentElement.style.cursor='none'}
 
 /* Welle aus dem Logo, nahtlos wiederholt */
 let d='M0 40 L0 20';for(let x=0;x<=3840;x+=240)d+=` Q${x+60} 2 ${x+120} 20 T${x+240} 20`;
