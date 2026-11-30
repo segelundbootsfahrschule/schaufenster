@@ -97,6 +97,9 @@ AUTOSTART="$HOME/.config/labwc/autostart"
 touch "$AUTOSTART"
 grep -q kiosk.sh "$AUTOSTART" || echo "$BIN/kiosk.sh &" >> "$AUTOSTART"
 
+echo "== Zusatz: Präsi anhalten/starten, Live-Bild"
+bash "$ZIEL/raspi/zusatz.sh"
+
 echo "== 8/8 SD-Karte schonen, wöchentlicher Neustart"
 sudo mkdir -p /etc/systemd/journald.conf.d
 printf '[Journal]\nStorage=volatile\nRuntimeMaxUse=30M\n' | sudo tee /etc/systemd/journald.conf.d/schaufenster.conf >/dev/null
