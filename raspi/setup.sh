@@ -5,9 +5,10 @@
 # Kann gefahrlos mehrfach ausgeführt werden.
 set -euo pipefail
 
-AN_STUNDE=7      # Bildschirm an (Uhr)
-AUS_STUNDE=22    # Bildschirm aus (Uhr)
-NEUSTART="30 3 * * *"   # täglicher Neustart 03:30
+# Bildschirm-Zeitplan: beide leer lassen = Bildschirm durchgehend an (24 h)
+AN_STUNDE=""     # z. B. 7  (Bildschirm an)
+AUS_STUNDE=""    # z. B. 22 (Bildschirm aus)
+NEUSTART="30 3 * * 0"   # Neustart einmal pro Woche: sonntags 03:30
 REPO=https://github.com/segelundbootsfahrschule/schaufenster.git
 ZIEL="$HOME/schaufenster"
 BIN="$HOME/.local/bin"
@@ -40,7 +41,7 @@ Restart=always
 WantedBy=default.target
 UNIT
 
-echo "== 5/8 Auto-Update alle 5 Minuten"
+echo "== 5/8 Auto-Update jede Stunde"
 cat > "$HOME/.config/systemd/user/schaufenster-update.service" <<UNIT
 [Unit]
 Description=Schaufenster aktualisieren
@@ -50,10 +51,10 @@ ExecStart=/usr/bin/git -C $ZIEL pull -q --ff-only
 UNIT
 cat > "$HOME/.config/systemd/user/schaufenster-update.timer" <<UNIT
 [Unit]
-Description=Schaufenster alle 5 Minuten aktualisieren
+Description=Schaufenster stündlich aktualisieren
 [Timer]
-OnBootSec=1min
-OnUnitActiveSec=5min
+OnBootSec=2min
+OnUnitActiveSec=1h
 [Install]
 WantedBy=timers.target
 UNIT
@@ -61,12 +62,13 @@ sudo loginctl enable-linger "$USER"
 systemctl --user daemon-reload
 systemctl --user enable --now schaufenster-web.service schaufenster-update.timer
 
-echo "== 6/8 Bildschirm-Zeitplan ($AN_STUNDE-$AUS_STUNDE Uhr)"
+echo "== 6/8 Bildschirm-Zeitplan"
 cat > "$BIN/bildschirm.sh" <<SCRIPT
 #!/bin/bash
 # bildschirm.sh an|aus|auto
 export XDG_RUNTIME_DIR=/run/user/$U WAYLAND_DISPLAY=\${WAYLAND_DISPLAY:-wayland-0}
 MODUS=\${1:-auto}
+if [ "\$MODUS" = auto ] && [ -z "$AN_STUNDE" ]; then MODUS=an; fi
 if [ "\$MODUS" = auto ]; then H=\$(date +%-H); if [ \$H -ge $AN_STUNDE ] && [ \$H -lt $AUS_STUNDE ]; then MODUS=an; else MODUS=aus; fi; fi
 for O in \$(wlr-randr | awk '/^[A-Z]/{print \$1}'); do
   if [ "\$MODUS" = an ]; then wlr-randr --output "\$O" --on; else wlr-randr --output "\$O" --off; fi
@@ -74,8 +76,10 @@ done
 SCRIPT
 chmod +x "$BIN/bildschirm.sh"
 ( crontab -l 2>/dev/null | grep -v bildschirm.sh || true
-  echo "0 $AN_STUNDE * * * $BIN/bildschirm.sh an"
-  echo "0 $AUS_STUNDE * * * $BIN/bildschirm.sh aus" ) | crontab -
+  if [ -n "$AN_STUNDE" ] && [ -n "$AUS_STUNDE" ]; then
+    echo "0 $AN_STUNDE * * * $BIN/bildschirm.sh an"
+    echo "0 $AUS_STUNDE * * * $BIN/bildschirm.sh aus"
+  fi ) | crontab -
 
 echo "== 7/8 Kiosk-Autostart (Chromium Vollbild)"
 cat > "$BIN/kiosk.sh" <<SCRIPT
@@ -93,13 +97,13 @@ AUTOSTART="$HOME/.config/labwc/autostart"
 touch "$AUTOSTART"
 grep -q kiosk.sh "$AUTOSTART" || echo "$BIN/kiosk.sh &" >> "$AUTOSTART"
 
-echo "== 8/8 SD-Karte schonen, täglicher Neustart"
+echo "== 8/8 SD-Karte schonen, wöchentlicher Neustart"
 sudo mkdir -p /etc/systemd/journald.conf.d
 printf '[Journal]\nStorage=volatile\nRuntimeMaxUse=30M\n' | sudo tee /etc/systemd/journald.conf.d/schaufenster.conf >/dev/null
 echo "$NEUSTART root /sbin/reboot" | sudo tee /etc/cron.d/schaufenster-neustart >/dev/null
 
 echo
 echo "FERTIG. Der Pi startet in 10 Sekunden neu und zeigt danach die Präsi."
-echo "Bildschirm an: $AN_STUNDE Uhr, aus: $AUS_STUNDE Uhr, Neustart täglich 03:30."
+echo "Bildschirm: ${AN_STUNDE:-durchgehend an}${AUS_STUNDE:+ bis $AUS_STUNDE Uhr}, Neustart sonntags 03:30, Updates stündlich."
 sleep 10
 sudo reboot
