@@ -15,7 +15,7 @@ U=$(id -u)
 
 echo "== 1/8 Pakete installieren"
 sudo apt-get update -qq
-sudo apt-get install -y -qq git wlr-randr python3 >/dev/null
+sudo apt-get install -y -qq git wlr-randr python3 cron curl >/dev/null
 CHROMIUM=$(command -v chromium || command -v chromium-browser || true)
 if [ -z "$CHROMIUM" ]; then sudo apt-get install -y -qq chromium >/dev/null; CHROMIUM=$(command -v chromium); fi
 
