@@ -23,10 +23,10 @@ if [ -z "$CHROMIUM" ]; then sudo apt-get install -y -qq chromium >/dev/null; CHR
 echo "== 2/8 Präsi holen"
 if [ -d "$ZIEL/.git" ]; then git -C "$ZIEL" pull -q --ff-only; else git clone -q --depth 1 "$REPO" "$ZIEL"; fi
 
-echo "== 3/8 Desktop: Autologin, labwc, kein Bildschirmschoner"
-sudo raspi-config nonint do_boot_behaviour B4 || true
-sudo raspi-config nonint do_wayland W3 || true
-sudo raspi-config nonint do_blanking 1 || true
+echo "== 3/8 Desktop prüfen (Autologin + labwc)"
+# Trixie: Autologin und labwc sind Standard. Eigene labwc-Autostart-Datei ersetzt
+# Taskleiste/Desktop/Bildschirmschoner -> nur noch die Präsi.
+grep -rqs '^autologin-user=' /etc/lightdm/ || echo "WARNUNG: Autologin nicht aktiv - bitte per raspi-config einschalten"
 
 mkdir -p "$BIN" "$HOME/.config/systemd/user" "$HOME/.config/labwc"
 
