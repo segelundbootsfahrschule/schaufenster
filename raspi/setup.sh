@@ -90,7 +90,7 @@ for i in \$(seq 1 30); do curl -s -o /dev/null http://localhost:8080/ && break; 
 exec $CHROMIUM --kiosk --incognito --noerrdialogs --disable-infobars \\
   --disable-session-crashed-bubble --password-store=basic \\
   --autoplay-policy=no-user-gesture-required --check-for-update-interval=31536000 \\
-  --ozone-platform=wayland "http://localhost:8080/?kiosk"
+  --lang=de --disable-features=Translate,TranslateUI --ozone-platform=wayland "http://localhost:8080/?kiosk"
 SCRIPT
 chmod +x "$BIN/kiosk.sh"
 AUTOSTART="$HOME/.config/labwc/autostart"
