@@ -3,8 +3,8 @@
 <title>Schaufenster – Live-Bild</title>
 <style>body{margin:0;background:#072130;color:#fff;font:15px/1.4 Arial,sans-serif;text-align:center}
 img{display:block;width:100%;max-width:1280px;margin:0 auto;background:#000}p{margin:10px;color:#BBD3E8}</style></head>
-<body><img id="b" src="bild.jpg" alt="Schaufenster"><p id="t">Live-Bild des Schaufensters · aktualisiert sich alle 20 Sekunden</p>
+<body><img id="b" src="bild.png" alt="Schaufenster"><p id="t">Live-Bild des Schaufensters · aktualisiert sich alle 20 Sekunden</p>
 <script>
 const b=document.getElementById('b'),t=document.getElementById('t');
-setInterval(()=>{const i=new Image();i.onload=()=>{b.src=i.src;t.textContent='Stand '+new Date().toLocaleTimeString('de-DE')+' · aktualisiert sich alle 20 Sekunden'};i.onerror=()=>{t.textContent='Kein Bild – Pi oder Bildschirm aus?'};i.src='bild.jpg?'+Date.now()},20000);
+setInterval(()=>{const i=new Image();i.onload=()=>{b.src=i.src;t.textContent='Stand '+new Date().toLocaleTimeString('de-DE')+' · aktualisiert sich alle 20 Sekunden'};i.onerror=()=>{t.textContent='Kein Bild – Pi oder Bildschirm aus?'};i.src='bild.png?'+Date.now()},20000);
 </script></body></html>

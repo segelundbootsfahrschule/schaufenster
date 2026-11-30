@@ -33,7 +33,7 @@ cat > "$BIN/livebild.sh" <<S
 $ENVS
 D=/run/user/$U/livebild; mkdir -p \$D; cp -f $ZIEL/raspi/livebild/index.html \$D/
 while true; do
-  grim -s 0.5 -t jpeg -q 70 \$D/neu.jpg 2>/dev/null && mv -f \$D/neu.jpg \$D/bild.jpg
+  grim -s 0.5 -t png -l 6 \$D/neu.png 2>/dev/null && mv -f \$D/neu.png \$D/bild.png
   sleep 20
 done
 S
