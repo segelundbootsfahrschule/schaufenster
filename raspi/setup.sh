@@ -100,6 +100,11 @@ grep -q kiosk.sh "$AUTOSTART" || echo "$BIN/kiosk.sh &" >> "$AUTOSTART"
 echo "== Zusatz: Präsi anhalten/starten, Live-Bild"
 bash "$ZIEL/raspi/zusatz.sh"
 
+echo "== WLAN-Stromsparmodus aus (stabilere Verbindung)"
+for C in $(nmcli -t -f NAME,TYPE connection show | awk -F: '$2=="802-11-wireless"{print $1}'); do
+  sudo nmcli connection modify "$C" 802-11-wireless.powersave 2 || true
+done
+
 echo "== 8/8 SD-Karte schonen, wöchentlicher Neustart"
 sudo mkdir -p /etc/systemd/journald.conf.d
 printf '[Journal]\nStorage=volatile\nRuntimeMaxUse=30M\n' | sudo tee /etc/systemd/journald.conf.d/schaufenster.conf >/dev/null
