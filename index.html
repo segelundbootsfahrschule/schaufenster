@@ -302,7 +302,8 @@ ul.pts li::before{content:"";position:absolute;left:0;top:22px;width:44px;height
 const stage=document.getElementById('stage');
 const fit=()=>{const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${s})`};
 addEventListener('resize',fit);fit();
-if(new URLSearchParams(location.search).has('kiosk')){document.getElementById('hint').remove();document.documentElement.style.cursor='none'}
+const P=new URLSearchParams(location.search),KIOSK=P.has('kiosk');
+if(KIOSK){document.getElementById('hint').remove();document.documentElement.style.cursor='none'}
 
 /* Welle aus dem Logo, nahtlos wiederholt */
 let d='M0 40 L0 20';for(let x=0;x<=3840;x+=240)d+=` Q${x+60} 2 ${x+120} 20 T${x+240} 20`;
@@ -332,7 +333,12 @@ const show=(i,dir=1)=>{
  stage.classList.toggle('lt',s.classList.contains('light'));
  prog.style.transition='none';prog.style.width='0';void prog.offsetWidth;
  prog.style.transition=`width ${dur}s linear`;prog.style.width='100%';
- clearTimeout(timer);timer=setTimeout(()=>show(cur+1),dur*1000)};
+ clearTimeout(timer);timer=setTimeout(weiter,dur*1000)};
+/* nach dem letzten Durchlauf: Präsi der Fahrschule Neun, danach zurück */
+const weiter=()=>{
+ if(cur===slides.length-1&&!P.has('ohnef9')){
+  location.href='fahrschule9/?'+(KIOSK?'kiosk&':'')+'weiter='+encodeURIComponent('../'+(KIOSK?'?kiosk':''));return}
+ show(cur+1)};
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1,-1)});
 show(0);
 
@@ -382,15 +388,18 @@ const drawA=(rows,demo)=>{
 
 const get=u=>fetch(u).then(r=>{if(!r.ok)throw r.status;return r.json()});
 const lat=SPOTS.map(s=>s[1]).join(','),lon=SPOTS.map(s=>s[2]).join(',');
+const frisch=k=>{try{return Date.now()-(+localStorage[k+'T']||0)<14*60*1000&&localStorage[k]}catch(e){return false}};
+const merke=(k,v)=>{try{localStorage[k]=JSON.stringify(v);localStorage[k+'T']=Date.now()}catch(e){}};
 const loadWx=async()=>{
+ if(frisch('wxN')&&frisch('wxA')){drawN(JSON.parse(localStorage.wxN));drawA(JSON.parse(localStorage.wxA));return}
  try{const j=await get('https://api.open-meteo.com/v1/forecast?latitude=49.45&longitude=11.08&current=temperature_2m,weather_code,wind_speed_10m,wind_direction_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=4&wind_speed_unit=kn&timezone=Europe%2FBerlin');
-  drawN(j);try{localStorage.wxN=JSON.stringify(j)}catch(e){}}
+  drawN(j);merke('wxN',j)}
  catch(e){let c=null;try{c=JSON.parse(localStorage.wxN)}catch(_){}drawN(c||DEMO.n,!c)}
  try{const [w,m]=await Promise.all([
    get(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=wind_speed_10m,wind_direction_10m,wind_gusts_10m&wind_speed_unit=kn`),
    get(`https://marine-api.open-meteo.com/v1/marine?latitude=${lat}&longitude=${lon}&current=wave_height`)]);
   const rows=w.map((x,i)=>[x.current.wind_speed_10m,x.current.wind_direction_10m,x.current.wind_gusts_10m,m[i]?.current?.wave_height]);
-  drawA(rows);try{localStorage.wxA=JSON.stringify(rows)}catch(e){}}
+  drawA(rows);merke('wxA',rows)}
  catch(e){let c=null;try{c=JSON.parse(localStorage.wxA)}catch(_){}drawA(c||DEMO.a,!c)}};
 loadWx();setInterval(loadWx,15*60*1000);
 

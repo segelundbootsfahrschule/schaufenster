@@ -12,6 +12,8 @@ Die Präsentation für den Bildschirm im Schaufenster (Raspberry Pi 4, Chromium 
 | `kurse.json` | Kurstermine – wird **automatisch** einmal pro Woche (montags) aus dem Shop aktualisiert |
 | `scripts/kurse.py` | Holt die Termine (Kombi SBF See+Binnen, SRC) aus dem WooCommerce-Shop |
 | `.github/workflows/kurse.yml` | Startet `kurse.py` jeden Montag und speichert Änderungen |
+| `fahrschule9/` | Eigene Kurzpräsi der Fahrschule Neun (läuft nach jedem Durchlauf der Hauptpräsi), Theorieplan in `fahrschule9/theorie.json` |
+| `scripts/theorie_f9.py` | Holt die Theorieplan-PDFs von fahrschule-neun.de und liest sie aus (wöchentlich) |
 | `version.json` | Bei jeder Änderung an der Präsi hochzählen – dann lädt der Bildschirm neu |
 
 ## So bleibt alles aktuell
