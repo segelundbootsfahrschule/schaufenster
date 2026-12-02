@@ -105,6 +105,11 @@ for C in $(nmcli -t -f NAME,TYPE connection show | awk -F: '$2=="802-11-wireless
   sudo nmcli connection modify "$C" 802-11-wireless.powersave 2 || true
 done
 
+echo "== Automatische Sicherheits-Updates"
+sudo apt-get install -y -qq unattended-upgrades >/dev/null
+echo 'unattended-upgrades unattended-upgrades/enable_auto_updates boolean true' | sudo debconf-set-selections
+sudo dpkg-reconfigure -f noninteractive unattended-upgrades
+
 echo "== 8/8 SD-Karte schonen, wöchentlicher Neustart"
 sudo mkdir -p /etc/systemd/journald.conf.d
 printf '[Journal]\nStorage=volatile\nRuntimeMaxUse=30M\n' | sudo tee /etc/systemd/journald.conf.d/schaufenster.conf >/dev/null
