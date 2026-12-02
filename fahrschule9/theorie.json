@@ -1,6 +1,46 @@
 {
- "quelle": "plan.pdf",
+ "quellen": [
+  "2026-10_Oktober.pdf",
+  "2026-11_November.pdf",
+  "2026-12_Dezember.pdf"
+ ],
  "termine": [
+  {
+   "datum": "2026-11-25",
+   "von": "18:30",
+   "bis": "20:00",
+   "standort": "Hauptstr. 82",
+   "ort": "Heroldsberg",
+   "lektion": "B2",
+   "titel": "Pkw-spezifischer Unterricht"
+  },
+  {
+   "datum": "2026-11-25",
+   "von": "19:00",
+   "bis": "20:30",
+   "standort": "Maxfeldstr. 61",
+   "ort": "Nürnberg",
+   "lektion": "8",
+   "titel": "Andere Teilnehmer im Straßenverkehr & Besonderheiten"
+  },
+  {
+   "datum": "2026-11-26",
+   "von": "19:00",
+   "bis": "20:30",
+   "standort": "Mommsenstr. 71a",
+   "ort": "Nürnberg",
+   "lektion": "1",
+   "titel": "Persönliche Voraussetzungen (Risikofaktor Mensch)"
+  },
+  {
+   "datum": "2026-11-27",
+   "von": "17:30",
+   "bis": "19:00",
+   "standort": "Maxfeldstr. 61",
+   "ort": "Nürnberg",
+   "lektion": "9",
+   "titel": "Verkehrsverhalten bei Fahrmanövern, Verkehrsbeobachtung"
+  },
   {
    "datum": "2026-11-30",
    "von": "10:00",
@@ -12,21 +52,21 @@
   },
   {
    "datum": "2026-11-30",
-   "von": "19:00",
-   "bis": "20:30",
-   "standort": "Maxfeldstr. 61",
-   "ort": "Nürnberg",
-   "lektion": "10",
-   "titel": "Ruhender Verkehr"
-  },
-  {
-   "datum": "2026-11-30",
    "von": "18:30",
    "bis": "20:00",
    "standort": "Hauptstr. 82",
    "ort": "Heroldsberg",
    "lektion": "1",
    "titel": "Persönliche Voraussetzungen (Risikofaktor Mensch)"
+  },
+  {
+   "datum": "2026-11-30",
+   "von": "19:00",
+   "bis": "20:30",
+   "standort": "Maxfeldstr. 61",
+   "ort": "Nürnberg",
+   "lektion": "10",
+   "titel": "Ruhender Verkehr"
   },
   {
    "datum": "2026-12-01",
@@ -39,21 +79,21 @@
   },
   {
    "datum": "2026-12-02",
-   "von": "19:00",
-   "bis": "20:30",
-   "standort": "Maxfeldstr. 61",
-   "ort": "Nürnberg",
-   "lektion": "11",
-   "titel": "Verhalten in besonderen Situationen"
-  },
-  {
-   "datum": "2026-12-02",
    "von": "18:30",
    "bis": "20:00",
    "standort": "Hauptstr. 82",
    "ort": "Heroldsberg",
    "lektion": "2",
    "titel": "Rechtliche Rahmenbedingungen"
+  },
+  {
+   "datum": "2026-12-02",
+   "von": "19:00",
+   "bis": "20:30",
+   "standort": "Maxfeldstr. 61",
+   "ort": "Nürnberg",
+   "lektion": "11",
+   "titel": "Verhalten in besonderen Situationen"
   },
   {
    "datum": "2026-12-03",
@@ -84,21 +124,21 @@
   },
   {
    "datum": "2026-12-07",
-   "von": "19:00",
-   "bis": "20:30",
-   "standort": "Maxfeldstr. 61",
-   "ort": "Nürnberg",
-   "lektion": "B1",
-   "titel": "Pkw-spezifischer Unterricht"
-  },
-  {
-   "datum": "2026-12-07",
    "von": "18:30",
    "bis": "20:00",
    "standort": "Hauptstr. 82",
    "ort": "Heroldsberg",
    "lektion": "3",
    "titel": "Verkehrszeichen und Verkehrseinrichtungen"
+  },
+  {
+   "datum": "2026-12-07",
+   "von": "19:00",
+   "bis": "20:30",
+   "standort": "Maxfeldstr. 61",
+   "ort": "Nürnberg",
+   "lektion": "B1",
+   "titel": "Pkw-spezifischer Unterricht"
   },
   {
    "datum": "2026-12-08",
@@ -111,21 +151,21 @@
   },
   {
    "datum": "2026-12-09",
-   "von": "19:00",
-   "bis": "20:30",
-   "standort": "Maxfeldstr. 61",
-   "ort": "Nürnberg",
-   "lektion": "B2",
-   "titel": "Pkw-spezifischer Unterricht"
-  },
-  {
-   "datum": "2026-12-09",
    "von": "18:30",
    "bis": "20:00",
    "standort": "Hauptstr. 82",
    "ort": "Heroldsberg",
    "lektion": "4",
    "titel": "Straßenverkehrssystem und seine Nutzung"
+  },
+  {
+   "datum": "2026-12-09",
+   "von": "19:00",
+   "bis": "20:30",
+   "standort": "Maxfeldstr. 61",
+   "ort": "Nürnberg",
+   "lektion": "B2",
+   "titel": "Pkw-spezifischer Unterricht"
   },
   {
    "datum": "2026-12-10",
@@ -156,15 +196,6 @@
   },
   {
    "datum": "2026-12-14",
-   "von": "19:00",
-   "bis": "20:30",
-   "standort": "Maxfeldstr. 61",
-   "ort": "Nürnberg",
-   "lektion": "2",
-   "titel": "Rechtliche Rahmenbedingungen"
-  },
-  {
-   "datum": "2026-12-14",
    "von": "18:30",
    "bis": "20:00",
    "standort": "Hauptstr. 82",
@@ -173,13 +204,13 @@
    "titel": "Vorfahrt"
   },
   {
-   "datum": "2026-12-16",
+   "datum": "2026-12-14",
    "von": "19:00",
    "bis": "20:30",
    "standort": "Maxfeldstr. 61",
    "ort": "Nürnberg",
-   "lektion": "3",
-   "titel": "Verkehrszeichen und Verkehrseinrichtungen"
+   "lektion": "2",
+   "titel": "Rechtliche Rahmenbedingungen"
   },
   {
    "datum": "2026-12-16",
@@ -189,6 +220,15 @@
    "ort": "Heroldsberg",
    "lektion": "6",
    "titel": "Verkehrsregelungen Bahnübergänge"
+  },
+  {
+   "datum": "2026-12-16",
+   "von": "19:00",
+   "bis": "20:30",
+   "standort": "Maxfeldstr. 61",
+   "ort": "Nürnberg",
+   "lektion": "3",
+   "titel": "Verkehrszeichen und Verkehrseinrichtungen"
   },
   {
    "datum": "2026-12-17",
@@ -219,21 +259,21 @@
   },
   {
    "datum": "2026-12-21",
-   "von": "19:00",
-   "bis": "20:30",
-   "standort": "Maxfeldstr. 61",
-   "ort": "Nürnberg",
-   "lektion": "5",
-   "titel": "Vorfahrt"
-  },
-  {
-   "datum": "2026-12-21",
    "von": "18:30",
    "bis": "20:00",
    "standort": "Hauptstr. 82",
    "ort": "Heroldsberg",
    "lektion": "7",
    "titel": "Geschwindigkeit, Abstand und umweltschonende Fahrweise"
+  },
+  {
+   "datum": "2026-12-21",
+   "von": "19:00",
+   "bis": "20:30",
+   "standort": "Maxfeldstr. 61",
+   "ort": "Nürnberg",
+   "lektion": "5",
+   "titel": "Vorfahrt"
   },
   {
    "datum": "2026-12-22",
@@ -246,21 +286,21 @@
   },
   {
    "datum": "2026-12-23",
-   "von": "19:00",
-   "bis": "20:30",
-   "standort": "Maxfeldstr. 61",
-   "ort": "Nürnberg",
-   "lektion": "6",
-   "titel": "Verkehrsregelungen Bahnübergänge"
-  },
-  {
-   "datum": "2026-12-23",
    "von": "18:30",
    "bis": "20:00",
    "standort": "Hauptstr. 82",
    "ort": "Heroldsberg",
    "lektion": "8",
    "titel": "Andere Teilnehmer im Straßenverkehr & Besonderheiten"
+  },
+  {
+   "datum": "2026-12-23",
+   "von": "19:00",
+   "bis": "20:30",
+   "standort": "Maxfeldstr. 61",
+   "ort": "Nürnberg",
+   "lektion": "6",
+   "titel": "Verkehrsregelungen Bahnübergänge"
   },
   {
    "datum": "2026-12-28",
@@ -273,21 +313,21 @@
   },
   {
    "datum": "2026-12-28",
-   "von": "19:00",
-   "bis": "20:30",
-   "standort": "Maxfeldstr. 61",
-   "ort": "Nürnberg",
-   "lektion": "7",
-   "titel": "Geschwindigkeit, Abstand und umweltschonende Fahrweise"
-  },
-  {
-   "datum": "2026-12-28",
    "von": "18:30",
    "bis": "20:00",
    "standort": "Hauptstr. 82",
    "ort": "Heroldsberg",
    "lektion": "9",
    "titel": "Verkehrsverhalten bei Fahrmanövern, Verkehrsbeobachtung"
+  },
+  {
+   "datum": "2026-12-28",
+   "von": "19:00",
+   "bis": "20:30",
+   "standort": "Maxfeldstr. 61",
+   "ort": "Nürnberg",
+   "lektion": "7",
+   "titel": "Geschwindigkeit, Abstand und umweltschonende Fahrweise"
   },
   {
    "datum": "2026-12-29",
@@ -300,21 +340,22 @@
   },
   {
    "datum": "2026-12-30",
-   "von": "19:00",
-   "bis": "20:30",
-   "standort": "Maxfeldstr. 61",
-   "ort": "Nürnberg",
-   "lektion": "8",
-   "titel": "Andere Teilnehmer im Straßenverkehr & Besonderheiten"
-  },
-  {
-   "datum": "2026-12-30",
    "von": "18:30",
    "bis": "20:00",
    "standort": "Hauptstr. 82",
    "ort": "Heroldsberg",
    "lektion": "10",
    "titel": "Ruhender Verkehr"
+  },
+  {
+   "datum": "2026-12-30",
+   "von": "19:00",
+   "bis": "20:30",
+   "standort": "Maxfeldstr. 61",
+   "ort": "Nürnberg",
+   "lektion": "8",
+   "titel": "Andere Teilnehmer im Straßenverkehr & Besonderheiten"
   }
- ]
+ ],
+ "stand": "2026-12-02T07:23+00:00"
 }
