@@ -6,42 +6,6 @@
  ],
  "termine": [
   {
-   "datum": "2026-11-25",
-   "von": "18:30",
-   "bis": "20:00",
-   "standort": "Hauptstr. 82",
-   "ort": "Heroldsberg",
-   "lektion": "B2",
-   "titel": "Pkw-spezifischer Unterricht"
-  },
-  {
-   "datum": "2026-11-25",
-   "von": "19:00",
-   "bis": "20:30",
-   "standort": "Maxfeldstr. 61",
-   "ort": "Nürnberg",
-   "lektion": "8",
-   "titel": "Andere Teilnehmer im Straßenverkehr & Besonderheiten"
-  },
-  {
-   "datum": "2026-11-26",
-   "von": "19:00",
-   "bis": "20:30",
-   "standort": "Mommsenstr. 71a",
-   "ort": "Nürnberg",
-   "lektion": "1",
-   "titel": "Persönliche Voraussetzungen (Risikofaktor Mensch)"
-  },
-  {
-   "datum": "2026-11-27",
-   "von": "17:30",
-   "bis": "19:00",
-   "standort": "Maxfeldstr. 61",
-   "ort": "Nürnberg",
-   "lektion": "9",
-   "titel": "Verkehrsverhalten bei Fahrmanövern, Verkehrsbeobachtung"
-  },
-  {
    "datum": "2026-11-30",
    "von": "10:00",
    "bis": "11:30",
@@ -357,5 +321,5 @@
    "titel": "Andere Teilnehmer im Straßenverkehr & Besonderheiten"
   }
  ],
- "stand": "2026-12-02T07:23+00:00"
+ "stand": "2026-12-07T13:12+00:00"
 }
