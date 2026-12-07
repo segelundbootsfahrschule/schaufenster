@@ -13,10 +13,12 @@ for pid in os.listdir("/proc"):
         continue
     try:
         with open(f"/proc/{pid}/cmdline", "rb") as f:
-            teile = f.read().split(b"\0")
+            roh = f.read()
     except OSError:
         continue
-    if teile and b"chromium" in os.path.basename(teile[0]) and b"--kiosk" in teile:
+    # Chromium schreibt seine Kommandozeile teils als einen String mit Leerzeichen um
+    prog = roh.split(b"\0")[0].split(b" ")[0]
+    if b"chromium" in os.path.basename(prog) and b"--kiosk" in roh.replace(b"\0", b" ").split():
         praesi = True
         break
 st["praesi"] = praesi
