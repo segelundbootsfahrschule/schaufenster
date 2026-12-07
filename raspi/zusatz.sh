@@ -2,6 +2,7 @@
 # Zusatzfunktionen Schaufenster-Pi (ohne sudo, beliebig oft ausführbar):
 #  - praesi-stop / praesi-start : Präsi anhalten (normaler Desktop) bzw. wieder starten
 #  - Live-Bild: Bildschirmfoto alle 20 s, ansehen unter http://schaufenster:8081 (nur Tailscale/LAN)
+#  - Status für Werners Dashboard: http://schaufenster:8081/status.json
 set -euo pipefail
 ZIEL="$HOME/schaufenster"; BIN="$HOME/.local/bin"; U=$(id -u)
 mkdir -p "$BIN" "$HOME/.config/systemd/user"
@@ -34,6 +35,7 @@ $ENVS
 D=/run/user/$U/livebild; mkdir -p \$D; cp -f $ZIEL/raspi/livebild/index.html \$D/
 while true; do
   grim -s 0.5 -t png -l 6 \$D/neu.png 2>/dev/null && mv -f \$D/neu.png \$D/bild.png
+  python3 $ZIEL/raspi/status.py \$D 2>/dev/null
   sleep 20
 done
 S
